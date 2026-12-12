@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدرس ١: التفكير البرمجي والخوارزميات | رشيد الثانوية</title>
+<meta name="description" content="الدرس الأول في منهج البرمجة للصف الثاني الثانوي: معنى البرمجة والخوارزمية، خصائص الخوارزمية، الكود الزائف، وأول برنامج بايثون.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">ر</span>
+      <span class="brand-text">
+        <strong>رشيد الثانوية</strong>
+        <span>مادة البرمجة · الصف الثاني الثانوي</span>
+      </span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="فتح القائمة">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="site-nav">
+      <li><a href="index.html">الرئيسية</a></li>
+      <li><a href="algorithms.html" aria-current="page">الخوارزميات</a></li>
+      <li><a href="variables.html">المتغيرات</a></li>
+      <li><a href="conditions-loops.html">الشروط والحلقات</a></li>
+      <li><a href="functions-project.html">الدوال والقوائم</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-head">
+    <div class="container">
+      <ol class="crumbs">
+        <li><a href="index.html">الرئيسية</a></li>
+        <li>الدرس ١</li>
+      </ol>
+      <h1>التفكير البرمجي والخوارزميات</h1>
+      <p class="lead">
+        قبل ما تتعلّم أي لغة برمجة، لازم تتعلّم ترتّب خطوات الحل في دماغك. الدرس ده بيوريك
+        إيه هي الخوارزمية وإزاي تحوّلها لكود بايثون بيشتغل، وإزاي تتعامل مع أول أخطاء هتقابلك.
+      </p>
+      <ul class="meta-chips">
+        <li>الدرس <b>١ من ٤</b></li>
+        <li>الوقت المقترح: <b>٤٥ دقيقة</b></li>
+        <li>المستوى: <b>مبتدئ تمامًا</b></li>
+        <li>مطلوب قبل الدرس: <b>لا شيء</b></li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="lesson-wrap">
+    <div class="container">
+
+      <nav class="toc" aria-label="محتويات الدرس">
+        <h2>محتويات الدرس</h2>
+        <ol>
+          <li><a href="#what">إيه هي البرمجة؟</a></li>
+          <li><a href="#algorithm">الخوارزمية وخصائصها</a></li>
+          <li><a href="#pseudocode">من الخوارزمية للكود</a></li>
+          <li><a href="#first-code">أول برنامج بايثون</a></li>
+          <li><a href="#comments">التعليقات</a></li>
+          <li><a href="#errors">أنواع الأخطاء</a></li>
+          <li><a href="#summary">ملخص وتمارين</a></li>
+        </ol>
+      </nav>
+
+      <article class="lesson">
+
+        <section id="what">
+          <h2>١. إيه هي البرمجة؟</h2>
+          <p>
+            البرمجة هي إنك تكتب <strong>تعليمات مرتبة ومحددة</strong> للكمبيوتر عشان ينفذها ويطلعلك نتيجة.
+            الكمبيوتر ذكي في السرعة، لكنه مش بيفهم المقصود من الكلام. لو قلتله «رتّب أوضتي»
+            مش هيعرف يعمل حاجة، لأن مفيش عنده خطوة اسمها كده. لازم تقولله: هات الكتاب ده، حطه على الرف التاني، وهكذا.
+          </p>
+          <p>
+            كل خطوة من الخطوات دي بنسميها <strong>تعليمة</strong> (Instruction)، ومجموعة التعليمات المرتبة
+            اللي بتحل مشكلة بنسميها <strong>برنامج</strong> (Program). اللغة اللي بنكتب بيها التعليمات
+            دي بنسميها <strong>لغة برمجة</strong>، وفي الكورس ده هنستخدم لغة <strong>بايثون</strong>.
+          </p>
+
+          <div class="note">
+            <b>ليه بايثون؟</b>
+            <p>
+              لأن كودها قريب من الإنجليزي العادي، فمش هتتشتت في علامات صعبة وأنت بتتعلم الفكرة نفسها.
+              ونفس اللغة دي مستخدمة فعليًا في تحليل البيانات والذكاء الاصطناعي وتطوير المواقع.
+            </p>
+          </div>
+        </section>
+
+        <section id="algorithm">
+          <h2>٢. الخوارزمية وخصائصها</h2>
+          <p>
+            <strong>الخوارزمية</strong> (Algorithm) هي مجموعة خطوات محددة ومرتبة لحل مشكلة معينة.
+            اسمها جاي من اسم العالم محمد بن موسى الخوارزمي. الخوارزمية مش كود، الخوارزمية هي
+            <em>طريقة الحل</em> قبل ما تكتبها بأي لغة.
+          </p>
+          <p>مثال بسيط: خوارزمية حساب متوسط درجات ثلاث مواد.</p>
+          <ol class="steps">
+            <li><strong>اقرأ درجة المادة الأولى</strong><span>خزّن القيمة في مكان مؤقت.</span></li>
+            <li><strong>اقرأ درجة المادة الثانية والثالثة</strong><span>نفس الخطوة على باقي الدرجات.</span></li>
+            <li><strong>اجمع الدرجات الثلاثة</strong><span>المجموع = درجة١ + درجة٢ + درجة٣.</span></li>
+            <li><strong>اقسم المجموع على ٣</strong><span>الناتج هو المتوسط.</span></li>
+            <li><strong>اطبع المتوسط</strong><span>اعرض النتيجة للمستخدم.</span></li>
+          </ol>
+
+          <h3>خصائص لازم تتوفر في أي خوارزمية</h3>
+          <div class="table-wrap">
+            <table>
+              <caption>خصائص الخوارزمية مع معنى كل خاصية</caption>
+              <thead>
+                <tr><th scope="col">الخاصية</th><th scope="col">معناها</th><th scope="col">مثال مخالف</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>الوضوح</strong></td><td>كل خطوة مفهومة ومحددة، مفيش كلام عام.</td><td>«رتّب الدرجات» من غير ما تقول إزاي.</td></tr>
+                <tr><td><strong>الترتيب</strong></td><td>الخطوات بترتيب منطقي، والخطوة اللي بعدها معتمدة على اللي قبلها.</td><td>تقسم على ٣ قبل ما تجمع الدرجات.</td></tr>
+                <tr><td><strong>الانتهاء</strong></td><td>الخطوات لازم تخلص في وقت معين، مش تفضل تدور للأبد.</td><td>خطوة بتقول «كرر لحد ما توصل لرقم أكبر من نفسه».</td></tr>
+                <tr><td><strong>المُدخلات</strong></td><td>القيم اللي بتدخل للخوارزمية (ممكن تكون صفر مدخلات).</td><td>—</td></tr>
+                <tr><td><strong>المُخرجات</strong></td><td>نتيجة واحدة على الأقل بتظهر في الآخر.</td><td>خوارزمية بتحسب ومش بتعرض ولا بترجع حاجة.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="tip">
+            <b>جرّب بنفسك</b>
+            <p>اكتب خوارزمية «عمل كوب شاي» في ٦ خطوات على ورقة. لو صاحبك نفذ الخطوات بالحرف وطلع شاي صح، تبقى خوارزمية سليمة. لو غلط، يبقى فيه خطوة ناقصة أو مش واضحة.</p>
+          </div>
+        </section>
+
+        <section id="pseudocode">
+          <h2>٣. من الخوارزمية للكود: الكود الزائف</h2>
+          <p>
+            قبل ما تكتب بايثون، بيكتب المبرمج خطوات الحل بلغة مبسطة اسمها <strong>الكود الزائف</strong>
+            (Pseudocode): مكتوب بلغتك العادية لكن بشكل يشبه الكود. ده بيوريك لو الحل نفسه صح قبل ما تتشعب في تفاصيل اللغة.
+          </p>
+          <div class="output-block">
+            <b>كود زائف لمتوسط ثلاث درجات</b>
+            <pre>اقرأ د1
+اقرأ د2
+اقرأ د3
+المجموع = د1 + د2 + د3
+المتوسط = المجموع / 3
+اطبع المتوسط</pre>
+          </div>
+          <p>لاحظ إن الكود الزائف ده مش هينفذ على الكمبيوتر، هو بس وسيلة تفكير وتنظيم. بعد كده بنترجمه للغة اللي بنشتغل بيها.</p>
+        </section>
+
+        <section id="first-code">
+          <h2>٤. أول برنامج بايثون</h2>
+          <p>
+            هتستخدم أمر واحد بس في البداية: <code class="inline">print()</code>، وظيفته إنه يعرض حاجة على الشاشة.
+            اللي بين القوسين بيتكتب بين علامتي تنصيص، وده اسمه <strong>نص</strong> (String).
+          </p>
+
+          <div class="code-block">
+            <div class="code-head"><span class="code-lang">Python</span><button class="copy-btn" type="button">نسخ</button></div>
+            <pre><code data-lang="python">print("أهلاً بكم في مادة البرمجة")
+print("مدرسة رشيد الثانوية")
+print("الصف الثاني الثانوي")</code></pre>
+          </div>
+
+          <div class="output-block">
+            <b>النتيجة على الشاشة</b>
+            <pre>أهلاً بكم في مادة البرمجة
+مدرسة رشيد الثانوية
+الصف الثاني الثانوي</pre>
+          </div>
+
+          <p>
+            <code class="inline">print()</code> كمان بتقدر تطبع أرقام من غير علامات تنصيص، وتطبع نتيجة عمليات حسابية
+            مباشرة:
+          </p>
+
+          <div class="code-block">
+            <div class="code-head"><span class="code-lang">Python</span><button class="copy-btn" type="button">نسخ</button></div>
+            <pre><code data-lang="python">print(2026)
+print(7 * 8)
+print("المجموع:", 15 + 27)</code></pre>
+          </div>
+
+          <div class="output-block">
+            <b>النتيجة على الشاشة</b>
+            <pre>2026
+56
+المجموع: 42</pre>
+          </div>
+
+          <div class="warn">
+            <b>خطأ شائع</b>
+            <p>لو كتبت <code class="inline">print("مرحبا)</code> ونسيت علامة التنصيص الأخيرة، بايثون هتطلعلك خطأ
+            <code class="inline">SyntaxError</code>. علامات التنصيص لازم تكون مزدوجة: واحدة قبل النص وواحدة بعده.</p>
+          </div>
+
+          <h3>إزاي تشغّل الكود</h3>
+          <ol>
+            <li>افتح محرر بايثون واعمل ملف جديد.</li>
+            <li>اكتب الأمثلة اللي فوق.</li>
+            <li>احفظ الملف باسم <code class="inline">hello.py</code> — امتداد <code class="inline">.py</code> مهم.</li>
+            <li>دوس Run، أو من الطرفية اكتب <code class="inline">python hello.py</code> واضغط Enter.</li>
+          </ol>
+        </section>
+
+        <section id="comments">
+          <h2>٥. التعليقات</h2>
+          <p>
+            التعليق سطر بيبدأ بعلامة <code class="inline">#</code>، وبايثون بتتجاهله تمامًا وقت التنفيذ.
+            بنكتب بيه ملاحظات لنفسك أو للي هيقرأ الكود بعدين.
+          </p>
+
+          <div class="code-block">
+            <div class="code-head"><span class="code-lang">Python</span><button class="copy-btn" type="button">نسخ</button></div>
+            <pre><code data-lang="python"># البرنامج ده بيطبع ترحيب بالمستخدم
+print("أهلاً")   # ده تعليق في آخر السطر برضه مسموح
+
+# السطر اللي تحت متعطل لأن قدامه #
+# print("السطر ده مش هينفذ")</code></pre>
+          </div>
+
+          <p>
+            فايدة التعليقات إنها بتفسّر <em>ليه</em> عملت الخطوة، مش <em>إيه</em> هي الخطوة. الكود نفسه بيقول إيه الخطوة.
+            ومتسيبهاش كتير أوي، لأن الكود بيتغير والتعليق القديم بيبقى مضلل.
+          </p>
+        </section>
+
+        <section id="errors">
+          <h2>٦. أنواع الأخطاء</h2>
+          <p>أول ما تشتغل هتقابلك أخطاء، وده طبيعي. المهم تعرف نوع الخطأ عشان تعرف تدوّر فين.</p>
+
+          <div class="table-wrap">
+            <table>
+              <caption>أنواع الأخطاء الثلاثة في بايثون</caption>
+              <thead>
+                <tr><th scope="col">النوع</th><th scope="col">معناه</th><th scope="col">مثال</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>خطأ كتابة</strong><br><code class="inline">SyntaxError</code></td>
+                  <td>الكود مكتوب بشكل غير مسموح، فالبرنامج مش هيشتغل من الأصل.</td>
+                  <td><code class="inline">print("مرحبا"</code> ناقصة قوس.</td>
+                </tr>
+                <tr>
+                  <td><strong>خطأ تنفيذ</strong><br><code class="inline">NameError</code> وغيره</td>
+                  <td>الكود سليم في الشكل، لكن حصلت مشكلة وقت التشغيل.</td>
+                  <td>استخدام متغير مش متعرّف: <code class="inline">print(score)</code> قبل ما تعرّفه.</td>
+                </tr>
+                <tr>
+                  <td><strong>خطأ منطقي</strong></td>
+                  <td>البرنامج بيشتغل من غير رسالة خطأ، لكن النتيجة غلط.</td>
+                  <td>قسمت على ٢ بدل ٣ وأنت بتحسب متوسط ٣ درجات.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="note">
+            <b>إزاي تقرأ رسالة الخطأ</b>
+            <p>
+              اقرأ <strong>آخر سطر</strong> الأول، هو اللي بيقول نوع الخطأ وسببه. السطر اللي فوقه بيقول رقم السطر
+              اللي فيه المشكلة. ابدأ من هناك ومتدورش في الملف كله.
+            </p>
+          </div>
+        </section>
+
+        <section id="summary">
+          <h2>٧. ملخص الدرس</h2>
+          <ul>
+            <li>البرمجة = تعليمات مرتبة ومحددة بيكتبها الإنسان لينفذها الكمبيوتر.</li>
+            <li>الخوارزمية = خطوات حل المشكلة، ولازم تكون واضحة، مرتبة، منتهية، ولها مُدخلات ومُخرجات.</li>
+            <li>الكود الزائف بيكتب الحل بلغة مبسطة قبل ما تكتبه بلغة البرمجة.</li>
+            <li><code class="inline">print()</code> بتعرض نص أو رقم أو نتيجة عملية على الشاشة.</li>
+            <li><code class="inline">#</code> بيبدأ تعليق، وبايثون بتتجاهله.</li>
+            <li>الأخطاء ثلاثة أنواع: كتابة، تنفيذ، ومنطقي — والأخير هو أخطرهم لأنه بيعدّي من غير ما يشتكي.</li>
+          </ul>
+
+          <div class="exercise">
+            <h3><span class="badge">تمرين ١</span> خوارزمية بالخطوات</h3>
+            <p>اكتب خوارزمية تحسب سعر فاتورة: ثلاث سلع بأسعار مختلفة، وعليها ضريبة ١٤٪. المطلوب إن الخوارزمية تطبع السعر النهائي.</p>
+            <details>
+              <summary>شوف الحل</summary>
+              <div class="details-body">
+                <ol>
+                  <li>اقرأ سعر السلعة الأولى.</li>
+                  <li>اقرأ سعر السلعة الثانية.</li>
+                  <li>اقرأ سعر السلعة الثالثة.</li>
+                  <li>المجموع = سعر١ + سعر٢ + سعر٣.</li>
+                  <li>الضريبة = المجموع × 0.14.</li>
+                  <li>النهائي = المجموع + الضريبة.</li>
+                  <li>اطبع النهائي.</li>
+                </ol>
+                <p>لاحظ إن كل خطوة عملية واحدة واضحة، وإن في الآخر مُخرج واحد اسمه النهائي.</p>
+              </div>
+            </details>
+          </div>
+
+          <div class="exercise">
+            <h3><span class="badge">تمرين ٢</span> عدّل الكود</h3>
+            <p>الكود ده فيه خطأين. شغّله، واقرأ رسالة الخطأ، وصلّحه، وبعدين شغّله تاني.</p>
+            <div class="code-block">
+              <div class="code-head"><span class="code-lang">Python</span><button class="copy-btn" type="button">نسخ</button></div>
+              <pre><code data-lang="python">print("مرحبا بكم)
+print(عدد الطلاب: 30)</code></pre>
+            </div>
+            <details>
+              <summary>شوف الحل</summary>
+              <div class="details-body">
+                <p>الخطأ الأول: علامة التنصيص الأخيرة ناقصة في السطر الأول. الخطأ التاني: النص في السطر التاني مش بين علامات تنصيص، فبايثون بتفتكره كود.</p>
+                <div class="code-block">
+                  <div class="code-head"><span class="code-lang">Python</span><button class="copy-btn" type="button">نسخ</button></div>
+                  <pre><code data-lang="python">print("مرحبا بكم")
+print("عدد الطلاب: 30")</code></pre>
+                </div>
+                <p>لاحظ إن رقم 30 جوّه علامات تنصيص بقى جزء من النص، ولو عايزه رقم فعلي اكتبه من غير تنصيص: <code class="inline">print("عدد الطلاب:", 30)</code>.</p>
+              </div>
+            </details>
+          </div>
+
+          <div class="exercise">
+            <h3><span class="badge">اختبر نفسك</span> ثلاثة أسئلة سريعة</h3>
+            <div class="quiz">
+              <div class="q">
+                <p>١. إيه الفرق بين الخوارزمية والبرنامج؟</p>
+                <details>
+                  <summary>الإجابة</summary>
+                  <div class="details-body"><p>الخوارزمية هي خطوات الحل بشكل منطقي ومجرد، والبرنامج هو نفس الخطوات مكتوبة بلغة برمجة يفهمها الكمبيوتر زي بايثون.</p></div>
+                </details>
+              </div>
+              <div class="q">
+                <p>٢. خوارزمية بتلف في حلقة من غير ما تقف — أنهي خاصية اتكسرت؟</p>
+                <details>
+                  <summary>الإجابة</summary>
+                  <div class="details-body"><p>خاصية الانتهاء. أي خوارزمية لازم توصل لآخر خطوة في وقت محدد.</p></div>
+                </details>
+              </div>
+              <div class="q">
+                <p>٣. برنامج بيطبع متوسط ٧٥ والصح ٨٥، ومفيش رسالة خطأ. ده أنهي نوع من الأخطاء؟</p>
+                <details>
+                  <summary>الإجابة</summary>
+                  <div class="details-body"><p>خطأ منطقي، لأن الكود اشتغل تمام لكن طريقة الحساب نفسها غلط.</p></div>
+                </details>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </article>
+
+      <nav class="pager" aria-label="التنقل بين الدروس">
+        <a class="disabled" href="index.html" aria-disabled="true">
+          <span class="lbl">السابق</span>
+          <span class="ttl">الرئيسية</span>
+        </a>
+        <a class="next" href="variables.html">
+          <span class="lbl">الدرس التالي</span>
+          <span class="ttl">المتغيرات وأنواع البيانات ←</span>
+        </a>
+      </nav>
+
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-brand">مدرسة رشيد الثانوية</p>
+        <p>موقع تعليمي لمادة البرمجة للصف الثاني الثانوي. الدروس والأمثلة مكتوبة بلغة بايثون، وكل الأمثلة تقدر تجربها على جهازك.</p>
+      </div>
+      <nav aria-label="روابط الدروس">
+        <ul>
+          <li><a href="index.html">الرئيسية</a></li>
+          <li><a href="algorithms.html">الدرس ١: الخوارزميات</a></li>
+          <li><a href="variables.html">الدرس ٢: المتغيرات</a></li>
+          <li><a href="conditions-loops.html">الدرس ٣: الشروط والحلقات</a></li>
+          <li><a href="functions-project.html">الدرس ٤: الدوال والقوائم</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="footer-note">© <span data-year>2026</span> مدرسة رشيد الثانوية — محتوى تعليمي.</p>
+  </div>
+</footer>
+
+<script src="assets/main.js"></script>
+</body>
+</html>
