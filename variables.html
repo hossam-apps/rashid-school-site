@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدرس ٢: المتغيرات وأنواع البيانات | رشيد الثانوية</title>
+<meta name="description" content="الدرس الثاني: المتغيرات في بايثون، أنواع البيانات int و float و str و bool، قراءة المدخلات بـ input، التحويل بين الأنواع، والعمليات الحسابية.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">ر</span>
+      <span class="brand-text">
+        <strong>رشيد الثانوية</strong>
+        <span>مادة البرمجة · الصف الثاني الثانوي</span>
+      </span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="فتح القائمة">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="site-nav">
+      <li><a href="index.html">الرئيسية</a></li>
+      <li><a href="algorithms.html">الخوارزميات</a></li>
+      <li><a href="variables.html" aria-current="page">المتغيرات</a></li>
+      <li><a href="conditions-loops.html">الشروط والحلقات</a></li>
+      <li><a href="functions-project.html">الدوال والقوائم</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-head">
+    <div class="container">
+      <ol class="crumbs">
+        <li><a href="index.html">الرئيسية</a></li>
+        <li>الدرس ٢</li>
+      </ol>
+      <h1>المتغيرات وأنواع البيانات</h1>
+      <p class="lead">
+        البرنامج محتاج يفتكر القيم اللي بيشتغل عليها: درجة، اسم، سعر، نتيجة صح أو غلط.
+        الدرس ده بيوريك إزاي تخزّن القيم في متغيرات، وتعرف نوع كل قيمة، وتقرأ من المستخدم وتحوّل بين الأنواع.
+      </p>
+      <ul class="meta-chips">
+        <li>الدرس <b>٢ من ٤</b></li>
+        <li>الوقت المقترح: <b>٦٠ دقيقة</b></li>
+        <li>المستوى: <b>مبتدئ</b></li>
+        <li>مطلوب قبل الدرس: <b>الدرس ١</b></li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="lesson-wrap">
+    <div class="container">
+
+      <nav class="toc" aria-label="محتويات الدرس">
+        <h2>محتويات الدرس</h2>
+        <ol>
+          <li><a href="#variable">المتغير</a></li>
+          <li><a href="#naming">قواعد تسمية المتغيرات</a></li>
+          <li><a href="#types">أنواع البيانات</a></li>
+          <li><a href="#input">المدخلات والتحويل</a></li>
+          <li><a href="#fstring">طباعة القيم مع النص</a></li>
+          <li><a href="#math">العمليات الحسابية</a></li>
+          <li><a href="#examples">أمثلة كاملة</a></li>
+          <li><a href="#summary">ملخص وتمارين</a></li>
+        </ol>
+      </nav>
+
+      <article class="lesson">
+
+        <section id="variable">
+          <h2>١. المتغير</h2>
+          <p>
+            <strong>المتغير</strong> (Variable) اسم بنديله قيمة، وبعدين نستخدم الاسم ده في أي مكان بدل ما نكتب القيمة تاني.
+            فكّره كإنه صندوق مكتوب عليه اسم، جوّه القيمة اللي انت حطيتها.
+          </p>
+          <div class="code-block">
+            <div class="code-head"><span class="code-lang">Python</span><button class="copy-btn" type="button">نسخ</button></div>
+            <pre><code data-lang="python">student_name = "أحمد"
+score = 87
+average = 82.5
+passed = True
+
+print(student_name)
+print(score)</code></pre>
+          </div>
+          <div class="output-block">
+            <b>النتيجة على الشاشة</b>
+            <pre>أحمد
+87</pre>
+          </div>
+          <p>
+            علامة <code class="inline">=</code> في بايثون مش معناها «يساوي» زي الرياضيات، معناها <strong>«خزّن القيمة اللي على اليمين في الاسم اللي على الشمال»</strong>.
+            وده اللي بيخلي السطر ده مسموح:
+          </p>
+          <div class="code-block">
+            <div class="code-head"><span class="code-lang">Python</span><button class="copy-btn" type="button">نسخ</button></div>
+            <pre><code data-lang="python">counter = 5
+print(counter)      # 5
+counter = counter + 1
+print(counter)      # 6</code></pre>
+          </div>
+          <p>
+            السطر التالت بيقرأ القيمة القديمة (5)، يزوّد عليها 1، ويحط الناتج في نفس المتغير من جديد.
+            الاختصار المعتاد للسطر ده هو <code class="inline">counter += 1</code>.
+          </p>
+        </section>
+
+        <section id="naming">
+          <h2>٢. قواعد تسمية المتغيرات</h2>
+          <p>بايثون بترفض بعض الأسماء، وقواعد التسمية بسيطة:</p>
+          <ul>
+            <li>الاسم يبدأ بحرف أو شرطة سفلية <code class="inline">_</code>، مش برقم.</li>
+            <li>ممنوع مسافات: استخدم <code class="inline">_</code> بين الكلمات زي <code class="inline">student_name</code>.</li>
+            <li>مسموح حروف إنجليزي كبيرة وصغيرة وأرقام، والأسماء حساسة لحالة الحرف: <code class="inline">score</code> مش نفس <code class="inline">Score</code>.</li>
+            <li>ممنوع تستخدم كلمات محجوزة للغة نفسها زي <code class="inline">if</code> و <code class="inline">for</code> و <code class="inline">print</code> كاسم متغير.</li>
+            <li>يفضّل أسماء إنجليزي معبّرة عن المعنى، لأن ده اللي بيتعارف عليه في الكود.</li>
+          </ul>
+          <div class="note">
+            <b>عادات بتحمي من أخطاء كتير</b>
+            <p>
+              سمّي المتغير باسم بيقول محتواه: <code class="inline">total_price</code> أحسن من <code class="inline">x</code>.
+              ومتستخدمش نفس الاسم لقيمتين مختلفتين في نفس البرنامج، لأن ده من أكتر أسباب الأخطاء المنطقية.
+            </p>
+          </div>
+        </section>
+
+        <section id="types">
+          <h2>٣. أنواع البيانات</h2>
+          <p>كل قيمة في بايثون ليها <strong>نوع</strong>، والنوع هو اللي بيحدد إيه اللي ينفع تعمله بالقيمة.</p>
+
+          <div class="table-wrap">
+            <table>
+              <caption>الأنواع الأساسية في بايثون</caption>
+              <thead>
+                <tr><th scope="col">النوع</th><th scope="col">الاسم</th><th scope="col">أمثلة</th><th scope="col">بيستخدم في</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code class="inline">int</code></td><td>عدد صحيح</td><td><code class="inline">30</code>، <code class="inline">-7</code>، <code class="inline">2026</code></td><td>عدد الطلاب، العمر، عدد الصفحات</td></tr>
+                <tr><td><code class="inline">float</code></td><td>عدد عشري</td><td><code class="inline">82.5</code>، <code class="inline">0.14</code>، <code class="inline">-3.2</code></td><td>المتوسط، السعر، النسبة</td></tr>
+                <tr><td><code class="inline">str</code></td><td>نص</td><td><code class="inline">"أحمد"</code>، <code class="inline">"مدرسة رشيد"</code></td><td>الأسماء، الرسائل، أي كلام</td></tr>
+                <tr><td><code class="inline">bool</code></td><td>قيمة منطقية</td><td><code class="inline">True</code>، <code class="inline">False</code></td><td>حالة: نجح/رسب، مفتوح/مقفول</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>تقدر تسأل بايثون عن نوع أي قيمة بالدالة <code class="inline">type()</code>:</p>
+          <div class="code-block">
+            <div class="code-head"><span class="code-lang">Python</span><button class="copy-btn" type="button">نسخ</button></div>
+            <pre><code data-lang="python">print(type(30))
+print(type(82.5))
+print(type("أحمد"))
+print(type(True))</code></pre>
+          </div>
+          <div class="output-block">
+            <b>النتيجة على الشاشة</b>
+            <pre>&lt;class 'int'&gt;
+&lt;class 'float'&gt;
+&lt;class 'str'&gt;
+&lt;class 'bool'&gt;</pre>
+          </div>
+
+          <div class="warn">
+            <b>النص مش رقم</b>
+            <p>
+              <code class="inline">"30"</code> بين علامات تنصيص دي <strong>نص</strong> مش رقم، ومينفعش تجمعها على رقم:
+              <code class="inline">"30" + 5</code> هتطلع خطأ <code class="inline">TypeError</code>. لو عايز تحوّلها لرقم استخدم
+              <code class="inline">int("30")</code>.
+            </p>
+          </div>
+        </section>
+
+        <section id="input">
+          <h2>٤. المدخلات والتحويل بين الأنواع</h2>
+          <p>
+            <code class="inline">input()</code> بتوقف البرنامج وتستنى المستخدم يكتب حاجة ويضغط Enter، وبترجع اللي كتبه.
+            المهم: <strong>input بترجع نص دايمًا</strong>، حتى لو المستخدم كتب رقم.
+          </p>
+          <div class="code-block">
+            <div class="code-head"><span class="code-lang">Python</span><button class="copy-btn" type="button">نسخ</button></div>
+            <pre><code data-lang="python">name = input("اكتب اسمك: ")
+print("أهلاً يا", name)
+print(type(name))     # str</code></pre>
+          </div>
+
+          <p>لو المدخل رقم وانت عايز تحسب بيه، حوّله بنفس السطر:</p>
+          <div class="code-block">
+            <div class="code-head"><span class="code-lang">Python</span><button class="copy-btn" type="button">نسخ</button></div>
+            <pre><code data-lang="python">age = int(input("اكتب عمرك: "))
+print("عمرك بعد ١٠ سنين:", age + 10)
+
+price = float(input("اكتب سعر السلعة: "))
+print("السعر بعد الضريبة:", price * 1.14)</code></pre>
+          </div>
+
+          <p>دوال التحويل الأساسية:</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th scope="col">الدالة</th><th scope="col">بتحوّل لـ</th><th scope="col">مثال</th><th scope="col">الناتج</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code class="inline">int()</code></td><td>عدد صحيح</td><td><code class="inline">int("30")</code></td><td><code class="inline">30</code></td></tr>
+                <tr><td><code class="inline">float()</code></td><td>عدد عشري</td><td><code class="inline">float("82.5")</code></td><td><code class="inline">82.5</code></td></tr>
+                <tr><td><code class="inline">str()</code></td><td>نص</td><td><code class="inline">str(30)</code></td><td><code class="inline">"30"</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="warn">
+            <b>خطأ شائع جدًا</b>
+            <p>
+              لو المستخدم كتب كلام بدل رقم في <code class="inline">int(input(...))</code> هتظهرلك
+              <code class="inline">ValueError</code>. في الدرس الثالث هتشوف إزاي تتعامل مع الحالة دي بدل ما البرنامج يقع.
+            </p>
+          </div>
+        </section>
+
+        <section id="fstring">
+          <h2>٥. طباعة القيم مع النص</h2>
+          <p>
+            الطريقة الأنيقة هي الـ <strong>f-string</strong>: تحط حرف <code class="inline">f</code> قبل النص، وتحط اسم المتغير
+            جوه أقواس <code class="inline">{}</code> وهو هيتحوّل لقيمته.
+          </p>
+          <div class="code-block">
+            <div class="code-head"><span class="code-lang">Python</span><button class="copy-btn" type="button">نسخ</button></div>
+            <pre><code data-lang="python">name = "سارة"
+score = 92.456
+
+print(f"الطالبة {name} حصلت على {score}")
+print(f"الدرجة بمكانين عشريين: {score:.2f}")</code></pre>
+          </div>
+          <div class="output-block">
+            <b>النتيجة على الشاشة</b>
+            <pre>الطالبة سارة حصلت على 92.456
+الدرجة بمكانين عشريين: 92.46</pre>
+          </div>
+          <p>
+            الجزء <code class="inline">:.2f</code> معناه اعرض الرقم بفاصلة عشرية ورقمين بعدها، وده مفيد جدًا في المتوسطات والأسعار.
+          </p>
+        </section>
+
+        <section id="math">
+          <h2>٦. العمليات الحسابية</h2>
+          <div class="table-wrap">
+            <table>
+              <caption>العمليات الحسابية في بايثون</caption>
+              <thead>
+                <tr><th scope="col">العملية</th><th scope="col">الرمز</th><th scope="col">مثال</th><th scope="col">الناتج</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>جمع</td><td><code class="inline">+</code></td><td><code class="inline">7 + 3</code></td><td><code class="inline">10</code></td></tr>
+                <tr><td>طرح</td><td><code class="inline">-</code></td><td><code class="inline">7 - 3</code></td><td><code class="inline">4</code></td></tr>
+                <tr><td>ضرب</td><td><code class="inline">*</code></td><td><code class="inline">7 * 3</code></td><td><code class="inline">21</code></td></tr>
+                <tr><td>قسمة عادية</td><td><code class="inline">/</code></td><td><code class="inline">7 / 2</code></td><td><code class="inline">3.5</code></td></tr>
+                <tr><td>قسمة صحيحة (بدون كسر)</td><td><code class="inline">//</code></td><td><code class="inline">7 // 2</code></td><td><code class="inline">3</code></td></tr>
+                <tr><td>باقي القسمة</td><td><code class="inline">%</code></td><td><code class="inline">7 % 2</code></td><td><code class="inline">1</code></td></tr>
+                <tr><td>أس</td><td><code class="inline">**</code></td><td><code class="inline">2 ** 5</code></td><td><code class="inline">32</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            القسمة <code class="inline">/</code> في بايثون نتيجتها دايمًا <code class="inline">float</code> حتى لو القسمة مضبوطة:
+            <code class="inline">10 / 2</code> بترجع <code class="inline">5.0</code>. والترتيب الطبيعي للأولويات زي الرياضيات:
+            الأقواس، ثم الأس، ثم الضرب والقسمة، ثم الجمع والطرح. استخدم الأقواس لما تشك.
+          </p>
+        </section>
+
+        <section id="examples">
+          <h2>٧. أمثلة كاملة</h2>
+
+          <h3>مثال ١: متوسط درجات ثلاث مواد</h3>
+          <div class="code-block">
+            <div class="code-head"><span class="code-lang">Python</span><button class="copy-btn" type="button">نسخ</button></div>
+            <pre><code data-lang="python"># يقرأ ثلاث درجات ويطبع المتوسط
+g1 = float(input("درجة المادة الأولى: "))
+g2 = float(input("درجة المادة الثانية: "))
+g3 = float(input("درجة المادة الثالثة: "))
+
+total = g1 + g2 + g3
+average = total / 3
+
+print(f"المجموع: {total}")
+print(f"المتوسط: {average:.2f}")</code></pre>
+          </div>
+          <div class="output-block">
+            <b>مثال من التشغيل</b>
+            <pre>درجة المادة الأولى: 80
+درجة المادة الثانية: 90
+درجة المادة الثالثة: 75
+المجموع: 245.0
+المتوسط: 81.67</pre>
+          </div>
+
+          <h3>مثال ٢: تحويل العمر لسنين وأيام</h3>
+          <div class="code-block">
+            <div class="code-head"><span class="code-lang">Python</span><button class="copy-btn" type="button">نسخ</button></div>
+            <pre><code data-lang="python">age = int(input("اكتب عمرك بالسنين: "))
+
+days = age * 365
+hours = days * 24
+
+print(f"عمرك حوالي {days} يوم")
+print(f"يعني حوالي {hours} ساعة")</code></pre>
+          </div>
+          <p>
+            لاحظ إننا استخدمنا <code class="inline">int()</code> مع العمر لأن السنين أعداد صحيحة، و
+            <code class="inline">float()</code> مع الدرجات لأنها ممكن تكون فيها كسور.
+          </p>
+        </section>
+
+        <section id="summary">
+          <h2>٨. ملخص الدرس</h2>
+          <ul>
+            <li>المتغير اسم بيحمل قيمة، و <code class="inline">=</code> معناه «خزّن»، مش «يساوي».</li>
+            <li>الأنواع الأساسية: <code class="inline">int</code>، <code class="inline">float</code>، <code class="inline">str</code>، <code class="inline">bool</code>، وتعرف النوع بـ <code class="inline">type()</code>.</li>
+            <li><code class="inline">input()</code> بترجع نص دايمًا، فحوّل بـ <code class="inline">int()</code> أو <code class="inline">float()</code> قبل الحساب.</li>
+            <li>الـ f-string هي أسهل طريقة تدمج نص مع قيم متغيرات.</li>
+            <li><code class="inline">//</code> قسمة صحيحة، <code class="inline">%</code> باقي القسمة، <code class="inline">**</code> أس.</li>
+          </ul>
+
+          <div class="exercise">
+            <h3><span class="badge">تمرين ١</span> فاتورة مشتريات</h3>
+            <p>اكتب برنامج يقرأ اسم الصنف وسعره والكمية، ويطبع إجمالي الفاتورة مع ضريبة ١٤٪، بحيث السعر يظهر برقمين عشريين.</p>
+            <details>
+              <summary>شوف الحل</summary>
+              <div class="details-body">
+                <div class="code-block">
+                  <div class="code-head"><span class="code-lang">Python</span><button class="copy-btn" type="button">نسخ</button></div>
+                  <pre><code data-lang="python">item = input("اسم الصنف: ")
+price = float(input("سعر الوحدة: "))
+qty = int(input("الكمية: "))
+
+subtotal = price * qty
+tax = subtotal * 0.14
+total = subtotal + tax
+
+print(f"الصنف: {item}")
+print(f"قبل الضريبة: {subtotal:.2f}")
+print(f"الضريبة: {tax:.2f}")
+print(f"الإجمالي: {total:.2f}")</code></pre>
+                </div>
+                <p>نقطة مهمة: الكمية <code class="inline">int</code> والسعر <code class="inline">float</code>. لو عكستهم هيشتغل برضه، لكن المنطق بيقول إن عدد القطع صحيح.</p>
+              </div>
+            </details>
+          </div>
+
+          <div class="exercise">
+            <h3><span class="badge">تمرين ٢</span> صلّح الخطأ</h3>
+            <p>الكود ده بيرمي خطأ. شغّله، اقرأ الرسالة، وصلّحه.</p>
+            <div class="code-block">
+              <div class="code-head"><span class="code-lang">Python</span><button class="copy-btn" type="button">نسخ</button></div>
+              <pre><code data-lang="python">score = input("اكتب درجتك: ")
+print("درجتك بعد 5 درجات إضافية:", score + 5)</code></pre>
+            </div>
+            <details>
+              <summary>شوف الحل</summary>
+              <div class="details-body">
+                <p>الخطأ <code class="inline">TypeError</code> لأن <code class="inline">score</code> نص، ومينفعش تجمع نص مع رقم. الحل:</p>
+                <div class="code-block">
+                  <div class="code-head"><span class="code-lang">Python</span><button class="copy-btn" type="button">نسخ</button></div>
+                  <pre><code data-lang="python">score = int(input("اكتب درجتك: "))
+print("درجتك بعد 5 درجات إضافية:", score + 5)</code></pre>
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <div class="exercise">
+            <h3><span class="badge">اختبر نفسك</span> ثلاثة أسئلة سريعة</h3>
+            <div class="quiz">
+              <div class="q">
+                <p>١. نوع القيمة اللي بترجعها <code class="inline">input()</code> إيه؟</p>
+                <details><summary>الإجابة</summary><div class="details-body"><p>نص <code class="inline">str</code>، حتى لو المستخدم كتب رقم.</p></div></details>
+              </div>
+              <div class="q">
+                <p>٢. ناتج <code class="inline">17 % 5</code> كام؟</p>
+                <details><summary>الإجابة</summary><div class="details-body"><p>2، لأن 17 ÷ 5 = 3 والباقي 2.</p></div></details>
+              </div>
+              <div class="q">
+                <p>٣. إيه الفرق بين <code class="inline">10 / 4</code> و <code class="inline">10 // 4</code>؟</p>
+                <details><summary>الإجابة</summary><div class="details-body"><p>الأولى 2.5 قسمة عادية، والتانية 2 قسمة صحيحة بترمي الكسر.</p></div></details>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </article>
+
+      <nav class="pager" aria-label="التنقل بين الدروس">
+        <a href="algorithms.html">
+          <span class="lbl">الدرس السابق</span>
+          <span class="ttl">التفكير البرمجي والخوارزميات →</span>
+        </a>
+        <a class="next" href="conditions-loops.html">
+          <span class="lbl">الدرس التالي</span>
+          <span class="ttl">الشروط والحلقات ←</span>
+        </a>
+      </nav>
+
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-brand">مدرسة رشيد الثانوية</p>
+        <p>موقع تعليمي لمادة البرمجة للصف الثاني الثانوي. الدروس والأمثلة مكتوبة بلغة بايثون، وكل الأمثلة تقدر تجربها على جهازك.</p>
+      </div>
+      <nav aria-label="روابط الدروس">
+        <ul>
+          <li><a href="index.html">الرئيسية</a></li>
+          <li><a href="algorithms.html">الدرس ١: الخوارزميات</a></li>
+          <li><a href="variables.html">الدرس ٢: المتغيرات</a></li>
+          <li><a href="conditions-loops.html">الدرس ٣: الشروط والحلقات</a></li>
+          <li><a href="functions-project.html">الدرس ٤: الدوال والقوائم</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="footer-note">© <span data-year>2026</span> مدرسة رشيد الثانوية — محتوى تعليمي.</p>
+  </div>
+</footer>
+
+<script src="assets/main.js"></script>
+</body>
+</html>
