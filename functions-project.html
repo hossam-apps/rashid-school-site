@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدرس ٤: الدوال والقوائم + مشروع | رشيد الثانوية</title>
+<meta name="description" content="الدرس الرابع: تعريف الدوال والمعاملات و return، التعامل مع القوائم في بايثون، ومشروع كامل لدفتر درجات الفصل.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">ر</span>
+      <span class="brand-text">
+        <strong>رشيد الثانوية</strong>
+        <span>مادة البرمجة · الصف الثاني الثانوي</span>
+      </span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="فتح القائمة">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="site-nav">
+      <li><a href="index.html">الرئيسية</a></li>
+      <li><a href="algorithms.html">الخوارزميات</a></li>
+      <li><a href="variables.html">المتغيرات</a></li>
+      <li><a href="conditions-loops.html">الشروط والحلقات</a></li>
+      <li><a href="functions-project.html" aria-current="page">الدوال والقوائم</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-head">
+    <div class="container">
+      <ol class="crumbs">
+        <li><a href="index.html">الرئيسية</a></li>
+        <li>الدرس ٤</li>
+      </ol>
+      <h1>الدوال والقوائم ومشروع الفصل</h1>
+      <p class="lead">
+        آخر درس في الكورس. هتتعلم تجمّع الكود في دوال تكررها براحتك، وتشيل بيانات كتير في قائمة،
+        وفي الآخر تبني مشروع كامل: برنامج بيقرأ درجات الفصل ويطلع تقرير لكل طالب وتقرير للفصل كله.
+      </p>
+      <ul class="meta-chips">
+        <li>الدرس <b>٤ من ٤</b></li>
+        <li>الوقت المقترح: <b>٩٠ دقيقة</b></li>
+        <li>المستوى: <b>متوسط</b></li>
+        <li>مطلوب قبل الدرس: <b>الدرس ٣</b></li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="lesson-wrap">
+    <div class="container">
+
+      <nav class="toc" aria-label="محتويات الدرس">
+        <h2>محتويات الدرس</h2>
+        <ol>
+          <li><a href="#why">ليه الدوال؟</a></li>
+          <li><a href="#def">تعريف الدالة واستدعاؤها</a></li>
+          <li><a href="#params">المعاملات و return</a></li>
+          <li><a href="#scope">نطاق المتغيرات</a></li>
+          <li><a href="#lists">القوائم</a></li>
+          <li><a href="#project">المشروع الكامل</a></li>
+          <li><a href="#next">أفكار تطوير</a></li>
+          <li><a href="#summary">ملخص وتمارين</a></li>
+        </ol>
+      </nav>
+
+      <article class="lesson">
+
+        <section id="why">
+          <h2>١. ليه الدوال؟</h2>
+          <p>
+            في الدرس اللي فات كتبت كود بيطبع تقرير طالب. لو عندك ٣٠ طالب، مش منطقي تنسخ نفس السطور ٣٠ مرة:
+            الملف هيبقى طويل، وأي تصحيح هتعمله في مكان وتنساه في الباقي.
+          </p>
+          <p>
+            <strong>الدالة</strong> (Function) جزء من الكود ليه اسم، بتكتبه مرة وتستخدمه كتير.
+            وده اللي بيميز البرنامج المرتب: كل دالة بتعمل حاجة واحدة واضحة، واسمها بيقول هي بتعمل إيه.
+          </p>
+        </section>
+
+        <section id="def">
+          <h2>٢. تعريف الدالة واستدعاؤها</h2>
+          <div class="code-block">
+            <div class="code-head"><span class="code-lang">Python</span><button class="copy-btn" type="button">نسخ</button></div>
+            <pre><code data-lang="python">def welcome():
+    print("أهلاً بكم")
+    print("مادة البرمجة")
+
+welcome()
+welcome()</code></pre>
+          </div>
+          <div class="output-block">
+            <b>النتيجة على الشاشة</b>
+            <pre>أهلاً بكم
+مادة البرمجة
+أهلاً بكم
+مادة البرمجة</pre>
+          </div>
+          <ul>
+            <li><code class="inline">def</code> كلمة محجوزة بتبدأ تعريف الدالة.</li>
+            <li>بعدها اسم الدالة، وبعدين أقواس، وبعدين نقطتين.</li>
+            <li>جسم الدالة متزحزح بـ ٤ مسافات، زي جمل الشرط بالظبط.</li>
+            <li>التعريف لوحده مش بينفذ حاجة. التنفيذ بيحصل وقت <strong>الاستدعاء</strong>: <code class="inline">welcome()</code>.</li>
+          </ul>
+          <div class="note">
+            <b>ترتيب مهم</b>
+            <p>الدالة لازم تكون معرّفة <strong>قبل</strong> ما تستدعيها في الملف. لو استدعيتها فوق تعريفها هتطلعلك <code class="inline">NameError</code>.</p>
+          </div>
+        </section>
+
+        <section id="params">
+          <h2>٣. المعاملات و return</h2>
+          <p>
+            الدالة بتبقى مفيدة أكتر لما تاخد بيانات وت رجّع نتيجة. القيم اللي بتدخلها اسمها <strong>معاملات</strong> (Parameters)،
+            والقيمة اللي بترجعها بتبقى بـ <code class="inline">return</code>.
+          </p>
+          <div class="code-block">
+            <div class="code-head"><span class="code-lang">Python</span><button class="copy-btn" type="button">نسخ</button></div>
+            <pre><code data-lang="python">def average(g1, g2, g3):
+    total = g1 + g2 + g3
+    return total / 3
+
+result = average(80, 90, 70)
+print(f"المتوسط: {result:.2f}")
+
+print(f"متوسط تاني: {average(60, 75, 90):.2f}")</code></pre>
+          </div>
+          <div class="output-block">
+            <b>النتيجة على الشاشة</b>
+            <pre>المتوسط: 80.00
+متوسط تاني: 75.00</pre>
+          </div>
+          <p>فروق لازم تفرّق بينها:</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th scope="col">الحالة</th><th scope="col">الكود</th><th scope="col">الاستخدام</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>دالة بتطبع بس</td><td><code class="inline">print(...)</code> جوه الدالة</td><td>لما الهدف عرض حاجة على الشاشة</td></tr>
+                <tr><td>دالة بترجع قيمة</td><td><code class="inline">return ...</code></td><td>لما محتاج تستخدم النتيجة في حساب تاني</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            <code class="inline">return</code> بتوقف الدالة وترجّع القيمة. أي سطر بعد <code class="inline">return</code> جوه نفس الدالة مش هينفذ.
+            ولو الدالة مفيهاش <code class="inline">return</code> بترجع <code class="inline">None</code> تلقائيًا.
+          </p>
+        </section>
+
+        <section id="scope">
+          <h2>٤. نطاق المتغيرات</h2>
+          <p>
+            المتغير اللي بتعرّفه جوه دالة اسمه <strong>متغير محلي</strong>: موجود جوه الدالة بس، ومش بيتشاف من برة.
+            المتغير اللي بتعرّفه في الملف الرئيسي اسمه <strong>عام</strong>.
+          </p>
+          <div class="code-block">
+            <div class="code-head"><span class="code-lang">Python</span><button class="copy-btn" type="button">نسخ</button></div>
+            <pre><code data-lang="python">def calc():
+    inner = 10
+    print(inner)
+
+calc()
+print(inner)     # NameError: inner مش موجود هنا</code></pre>
+          </div>
+          <p>
+            القاعدة العملية: خلي الدالة تاخد اللي محتاجاه كمعاملات، وترجّع النتيجة بـ <code class="inline">return</code>.
+            متعتمدش على متغيرات من برة الدالة، لأن ده بيخلي تتبع الأخطاء صعب.
+          </p>
+        </section>
+
+        <section id="lists">
+          <h2>٥. القوائم</h2>
+          <p>
+            <strong>القائمة</strong> (List) بتشيل مجموعة قيم في متغير واحد، بترتيب. بتتكتب بين قوسين مربعين والقيم بينهم فاصلة.
+          </p>
+          <div class="code-block">
+            <div class="code-head"><span class="code-lang">Python</span><button class="copy-btn" type="button">نسخ</button></div>
+            <pre><code data-lang="python">scores = [85, 90, 78, 92, 60]
+
+print(scores[0])        # 85
+print(scores[3])        # 92
+print(len(scores))      # 5
+print(scores[-1])       # 60  (آخر عنصر)
+
+scores.append(100)
+print(scores)           # [85, 90, 78, 92, 60, 100]</code></pre>
+          </div>
+          <p>أهم نقطة: <strong>الفهرسة بتبدأ من صفر</strong>. أول عنصر مكانه 0، واللي بعده 1، وهكذا.</p>
+
+          <div class="table-wrap">
+            <table>
+              <caption>عمليات شائعة على القوائم</caption>
+              <thead>
+                <tr><th scope="col">العملية</th><th scope="col">مثال</th><th scope="col">النتيجة</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>عدد العناصر</td><td><code class="inline">len(scores)</code></td><td>5</td></tr>
+                <tr><td>إضافة عنصر في الآخر</td><td><code class="inline">scores.append(100)</code></td><td>القائمة بتزيد عنصر</td></tr>
+                <tr><td>المجموع</td><td><code class="inline">sum(scores)</code></td><td>405</td></tr>
+                <tr><td>أعلى وأقل قيمة</td><td><code class="inline">max(scores)</code> / <code class="inline">min(scores)</code></td><td>92 / 60</td></tr>
+                <tr><td>المرور على العناصر</td><td><code class="inline">for s in scores:</code></td><td>سطر لكل عنصر</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="code-block">
+            <div class="code-head"><span class="code-lang">Python</span><button class="copy-btn" type="button">نسخ</button></div>
+            <pre><code data-lang="python">scores = [85, 90, 78, 92, 60]
+
+total = 0
+for s in scores:
+    total += s
+
+print(f"المجموع: {total}")
+print(f"المتوسط: {total / len(scores):.2f}")</code></pre>
+          </div>
+          <div class="output-block">
+            <b>النتيجة على الشاشة</b>
+            <pre>المجموع: 405
+المتوسط: 81.00</pre>
+          </div>
+
+          <div class="warn">
+            <b>خطر الفهرس</b>
+            <p>
+              لو القائمة فيها ٥ عناصر، آخر فهرس مسموح هو 4. لو طلبت <code class="inline">scores[5]</code> هتطلعلك
+              <code class="inline">IndexError</code>. استخدم <code class="inline">len(scores) - 1</code> أو <code class="inline">scores[-1]</code>.
+            </p>
+          </div>
+        </section>
+
+        <section id="project">
+          <h2>٦. المشروع: دفتر درجات الفصل</h2>
+          <p>
+            المشروع بيجمع كل حاجة اتعلمتها: قوائم للبيانات، دوال للحساب والتقدير والعرض، حلقة على الطلاب،
+            وشرط جوه دالة التقدير.
+          </p>
+
+          <h3>الكود الكامل</h3>
+          <div class="code-block">
+            <div class="code-head"><span class="code-lang">Python</span><button class="copy-btn" type="button">نسخ</button></div>
+            <pre><code data-lang="python"># دفتر درجات الفصل — مشروع الدرس الرابع
+
+names = ["أحمد", "سارة", "محمد", "ليلى"]
+scores = [
+    [85, 90, 78],
+    [95, 88, 92],
+    [60, 65, 70],
+    [45, 50, 55],
+]
+
+
+def average(numbers):
+    """بترجع متوسط قائمة أرقام."""
+    return sum(numbers) / len(numbers)
+
+
+def grade(score):
+    """بترجع التقدير كنص حسب الدرجة."""
+    if score &gt;= 90:
+        return "ممتاز"
+    elif score &gt;= 80:
+        return "جيد جدًا"
+    elif score &gt;= 70:
+        return "جيد"
+    elif score &gt;= 60:
+        return "مقبول"
+    else:
+        return "راسب"
+
+
+def print_report(name, student_scores):
+    """بتطبع تقرير طالب واحد."""
+    avg = average(student_scores)
+    print(f"الطالب: {name}")
+    print(f"الدرجات: {student_scores}")
+    print(f"المجموع: {sum(student_scores)} من {len(student_scores) * 100}")
+    print(f"المتوسط: {avg:.2f}")
+    print(f"التقدير: {grade(avg)}")
+    print("-" * 34)
+
+
+# تقرير لكل طالب
+for i in range(len(names)):
+    print_report(names[i], scores[i])
+
+# إحصائيات الفصل
+all_scores = []
+for student_scores in scores:
+    for s in student_scores:
+        all_scores.append(s)
+
+print(f"عدد الطلاب: {len(names)}")
+print(f"متوسط الفصل: {average(all_scores):.2f}")
+print(f"أعلى درجة: {max(all_scores)}")
+print(f"أقل درجة: {min(all_scores)}")
+
+# الأول على الفصل
+best = 0
+for i in range(len(names)):
+    if average(scores[i]) &gt; average(scores[best]):
+        best = i
+
+print(f"الأول على الفصل: {names[best]} بمتوسط {average(scores[best]):.2f}")</code></pre>
+          </div>
+
+          <h3>النتيجة عند التشغيل</h3>
+          <div class="output-block">
+            <b>النتيجة على الشاشة</b>
+            <pre>الطالب: أحمد
+الدرجات: [85, 90, 78]
+المجموع: 253 من 300
+المتوسط: 84.33
+التقدير: جيد جدًا
+----------------------------------
+الطالب: سارة
+الدرجات: [95, 88, 92]
+المجموع: 275 من 300
+المتوسط: 91.67
+التقدير: ممتاز
+----------------------------------
+الطالب: محمد
+الدرجات: [60, 65, 70]
+المجموع: 195 من 300
+المتوسط: 65.00
+التقدير: مقبول
+----------------------------------
+الطالب: ليلى
+الدرجات: [45, 50, 55]
+المجموع: 150 من 300
+المتوسط: 50.00
+التقدير: راسب
+----------------------------------
+عدد الطلاب: 4
+متوسط الفصل: 72.75
+أعلى درجة: 95
+أقل درجة: 45
+الأول على الفصل: سارة بمتوسط 91.67</pre>
+          </div>
+
+          <h3>الكود ده بيشتغل إزاي؟</h3>
+          <ol class="steps">
+            <li><strong>قائمتين متوازيتين</strong><span><code class="inline">names</code> فيها أسماء الطلاب، و<code class="inline">scores</code> فيها درجة كل طالب في قائمة صغيرة. العنصر رقم 0 في الاتنين بيرجع لنفس الطالب.</span></li>
+            <li><strong>دالة average</strong><span>بتاخد قائمة أرقام، بتحسب المجموع بـ <code class="inline">sum()</code> وتقسمه على عددها بـ <code class="inline">len()</code>، وبترجع الناتج.</span></li>
+            <li><strong>دالة grade</strong><span>سلسلة شروط بترجع نص التقدير. لاحظ إن كل فرع فيه <code class="inline">return</code>، فأول شرط يتحقق بيخرج من الدالة.</span></li>
+            <li><strong>دالة print_report</strong><span>بتاخد اسم ودرجات، بتحسب المتوسط مرة واحدة وتحفظه في <code class="inline">avg</code>، وبعدين تطبع كل السطور.</span></li>
+            <li><strong>حلقة العرض</strong><span>بتلف على أرقام الفهارس من 0 لآخر طالب، وبتستدعي <code class="inline">print_report</code> لكل واحد.</span></li>
+            <li><strong>إحصائيات الفصل</strong><span>حلقة جوه حلقة بتجمع كل الدرجات في قائمة واحدة <code class="inline">all_scores</code>، وبعدين بنحسب عليها المتوسط والأعلى والأقل.</span></li>
+            <li><strong>الأول على الفصل</strong><span>بنبدأ بأول طالب، وبنقارن متوسط كل طالب بالمتوسط الأعلى اللي وصلناله، وبنحدّث <code class="inline">best</code> لما نلاقي أعلى.</span></li>
+          </ol>
+
+          <div class="tip">
+            <b>جرّب المشروع بنفسك</b>
+            <p>
+              احفظ الكود في ملف <code class="inline">grades.py</code> وشغّله. بعدين غيّر الأسماء والدرجات،
+              وشوف الأرقام بتتغير إزاي. لو ضفت طالب جديد، لازم تضيف اسمه في <code class="inline">names</code>
+              ودرجاته في <code class="inline">scores</code> في نفس الترتيب.
+            </p>
+          </div>
+        </section>
+
+        <section id="next">
+          <h2>٧. أفكار تطوير المشروع</h2>
+          <ul>
+            <li><strong>قراءة الدرجات من المستخدم:</strong> استخدم <code class="inline">input()</code> بدل القوائم الجاهزة، ولف على عدد الطلاب اللي المستخدم بيحدده.</li>
+            <li><strong>دالة بترجع الأول على الفصل:</strong> بدل ما تطبع جوه الحلقة، خليها ترجع اسم الطالب ورقمه.</li>
+            <li><strong>حساب النسبة المئوية:</strong> أضف دالة بتحسب نسبة الطالب من الدرجة النهائية.</li>
+            <li><strong>حفظ النتائج في ملف:</strong> بعد ما تتقدم شوية، اكتب التقارير في ملف نصي بدل الشاشة بس.</li>
+          </ul>
+        </section>
+
+        <section id="summary">
+          <h2>٨. ملخص الدرس</h2>
+          <ul>
+            <li><code class="inline">def</code> بتعرّف دالة، والتنفيذ بيحصل وقت الاستدعاء بس.</li>
+            <li>المعاملات بتدخل بيانات للدالة، و <code class="inline">return</code> بترجّع النتيجة.</li>
+            <li>المتغير اللي جوه الدالة محلي ومش بيتشاف من برة.</li>
+            <li>القائمة بتشيل عدة قيم، والفهرسة بتبدأ من 0، و <code class="inline">len</code> و <code class="inline">append</code> و <code class="inline">sum</code> و <code class="inline">max</code> أدواتك الأساسية.</li>
+            <li>المشروع بيوضح إزاي الدوال بتخلي الكود قصير وقابل للتعديل: غيّر حساب المتوسط في دالة واحدة بس.</li>
+          </ul>
+
+          <div class="exercise">
+            <h3><span class="badge">تمرين ١</span> دالة أعلى درجة</h3>
+            <p>اكتب دالة اسمها <code class="inline">top_score</code> بتاخد قائمة درجات وبترجع أعلى درجة، من غير ما تستخدم <code class="inline">max()</code>.</p>
+            <details>
+              <summary>شوف الحل</summary>
+              <div class="details-body">
+                <div class="code-block">
+                  <div class="code-head"><span class="code-lang">Python</span><button class="copy-btn" type="button">نسخ</button></div>
+                  <pre><code data-lang="python">def top_score(scores):
+    biggest = scores[0]
+    for s in scores:
+        if s &gt; biggest:
+            biggest = s
+    return biggest
+
+print(top_score([85, 90, 78, 92, 60]))   # 92</code></pre>
+                </div>
+                <p>بدأنا بأول عنصر عشان يكون عندنا قيمة مقارنة، وبعدين لفينا على القائمة. لو القائمة فاضية هتطلع <code class="inline">IndexError</code>، وده حل ليه في التمرين اللي بعده.</p>
+              </div>
+            </details>
+          </div>
+
+          <div class="exercise">
+            <h3><span class="badge">تمرين ٢</span> دالة بتعدّ الناجحين</h3>
+            <p>اكتب دالة بتاخد قائمة درجات وبترجع عدد الطلاب اللي درجتهم ٥٠ أو أكتر.</p>
+            <details>
+              <summary>شوف الحل</summary>
+              <div class="details-body">
+                <div class="code-block">
+                  <div class="code-head"><span class="code-lang">Python</span><button class="copy-btn" type="button">نسخ</button></div>
+                  <pre><code data-lang="python">def count_passed(scores):
+    count = 0
+    for s in scores:
+        if s &gt;= 50:
+            count += 1
+    return count
+
+print(count_passed([45, 50, 70, 90, 30]))   # 3</code></pre>
+                </div>
+                <p>العدّاد بيبدأ من صفر وبيزيد واحد كل مرة يتحقق الشرط، والدالة بترجع العدّاد في الآخر.</p>
+              </div>
+            </details>
+          </div>
+
+          <div class="exercise">
+            <h3><span class="badge">اختبر نفسك</span> ثلاثة أسئلة سريعة</h3>
+            <div class="quiz">
+              <div class="q">
+                <p>١. إيه الفرق بين <code class="inline">print</code> و <code class="inline">return</code> جوه دالة؟</p>
+                <details><summary>الإجابة</summary><div class="details-body"><p>print بتعرض القيمة على الشاشة بس، لكن return بترجّع القيمة للكود اللي استدعى الدالة عشان يستخدمها في حساب أو تخزين.</p></div></details>
+              </div>
+              <div class="q">
+                <p>٢. قائمة فيها ٤ عناصر، إيه آخر فهرس صحيح؟</p>
+                <details><summary>الإجابة</summary><div class="details-body"><p>3، لأن الفهرسة بتبدأ من 0: 0 و1 و2 و3.</p></div></details>
+              </div>
+              <div class="q">
+                <p>٣. لو دالة مفيهاش <code class="inline">return</code>، بترجع إيه؟</p>
+                <details><summary>الإجابة</summary><div class="details-body"><p>بترجع <code class="inline">None</code>، وهي قيمة معناها «مفيش قيمة».</p></div></details>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </article>
+
+      <nav class="pager" aria-label="التنقل بين الدروس">
+        <a href="conditions-loops.html">
+          <span class="lbl">الدرس السابق</span>
+          <span class="ttl">الشروط والحلقات →</span>
+        </a>
+        <a class="next" href="index.html">
+          <span class="lbl">خلصت الكورس</span>
+          <span class="ttl">ارجع للصفحة الرئيسية ←</span>
+        </a>
+      </nav>
+
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-brand">مدرسة رشيد الثانوية</p>
+        <p>موقع تعليمي لمادة البرمجة للصف الثاني الثانوي. الدروس والأمثلة مكتوبة بلغة بايثون، وكل الأمثلة تقدر تجربها على جهازك.</p>
+      </div>
+      <nav aria-label="روابط الدروس">
+        <ul>
+          <li><a href="index.html">الرئيسية</a></li>
+          <li><a href="algorithms.html">الدرس ١: الخوارزميات</a></li>
+          <li><a href="variables.html">الدرس ٢: المتغيرات</a></li>
+          <li><a href="conditions-loops.html">الدرس ٣: الشروط والحلقات</a></li>
+          <li><a href="functions-project.html">الدرس ٤: الدوال والقوائم</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="footer-note">© <span data-year>2026</span> مدرسة رشيد الثانوية — محتوى تعليمي.</p>
+  </div>
+</footer>
+
+<script src="assets/main.js"></script>
+</body>
+</html>
