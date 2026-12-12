@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مدرسة رشيد الثانوية — تعلم البرمجة | الصف الثاني الثانوي</title>
+<meta name="description" content="دروس البرمجة لطلاب الصف الثاني الثانوي بمدرسة رشيد الثانوية: الخوارزميات، المتغيرات، الشروط والحلقات، الدوال والقوائم، بلغة بايثون.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">ر</span>
+      <span class="brand-text">
+        <strong>رشيد الثانوية</strong>
+        <span>مادة البرمجة · الصف الثاني الثانوي</span>
+      </span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="فتح القائمة">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="site-nav">
+      <li><a href="index.html" aria-current="page">الرئيسية</a></li>
+      <li><a href="algorithms.html">الخوارزميات</a></li>
+      <li><a href="variables.html">المتغيرات</a></li>
+      <li><a href="conditions-loops.html">الشروط والحلقات</a></li>
+      <li><a href="functions-project.html">الدوال والقوائم</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow"><span class="dot" aria-hidden="true"></span> منهج الصف الثاني الثانوي</span>
+        <h1>تعلّم البرمجة من الصفر، <em>خطوة بخطوة</em></h1>
+        <p class="hero-lead">
+          أربعة دروس متتابعة تبدأ من معنى الخوارزمية وتنتهي بمشروع كامل يعمل:
+          برنامج يسجّل درجات الفصل ويحسب المتوسط والتقدير. كل درس فيه شرح مبسّط،
+          أمثلة كود جاهزة للتجربة، وتمارين مع الحل.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="algorithms.html">ابدأ الدرس الأول</a>
+          <a class="btn btn-ghost" href="#plan">شوف خطة الدروس</a>
+        </div>
+        <ul class="hero-facts">
+          <li><b>٤</b> دروس متتابعة</li>
+          <li><b>+٢٠</b> مثال كود</li>
+          <li><b>بايثون</b> لغة الكورس</li>
+        </ul>
+      </div>
+
+      <div class="code-window" aria-label="مثال كود بلغة بايثون">
+        <div class="win-head">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="file">first_program.py</span>
+        </div>
+        <pre><code data-lang="python"># أول برنامج في الكورس
+name = input("اكتب اسمك: ")
+score = float(input("درجتك في البرمجة: "))
+
+if score &gt;= 50:
+    print("نجحت يا", name)
+else:
+    print("محتاج تحاول تاني يا", name)</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="plan">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">خطة الكورس</span>
+        <h2>أربع صفحات شرح، كل صفحة درس كامل</h2>
+        <p>الترتيب مقصود: كل درس بيبني على اللي قبله. لو لسه بتبدأ من الأول خدهم بالترتيب، ولو فاهم درس معيّن ادخل عليه على طول.</p>
+      </div>
+
+      <div class="grid grid-4">
+        <a class="card lesson-card" href="algorithms.html">
+          <span class="num" aria-hidden="true">١</span>
+          <h3>التفكير البرمجي والخوارزميات</h3>
+          <p class="muted">إيه هي البرمجة، إيه هي الخوارزمية، وإزاي تكتب أول برنامج بايثون وتشغّله، وأنواع الأخطاء اللي هتقابلك.</p>
+          <div class="tags"><span class="tag">خوارزمية</span><span class="tag">print</span><span class="tag">أخطاء</span></div>
+          <span class="go">ابدأ الدرس ←</span>
+        </a>
+
+        <a class="card lesson-card" href="variables.html">
+          <span class="num" aria-hidden="true">٢</span>
+          <h3>المتغيرات وأنواع البيانات</h3>
+          <p class="muted">تخزين القيم في متغيرات، أنواع البيانات الأساسية، قراءة المدخلات من المستخدم، والعمليات الحسابية.</p>
+          <div class="tags"><span class="tag">int / float</span><span class="tag">input</span><span class="tag">f-string</span></div>
+          <span class="go">ابدأ الدرس ←</span>
+        </a>
+
+        <a class="card lesson-card" href="conditions-loops.html">
+          <span class="num" aria-hidden="true">٣</span>
+          <h3>الشروط والحلقات</h3>
+          <p class="muted">خلي البرنامج ياخد قرار بنفسه بـ <span dir="ltr">if</span>، ويكرر شغل بـ <span dir="ltr">for</span> و <span dir="ltr">while</span> من غير ما تكرر الكود.</p>
+          <div class="tags"><span class="tag">if / elif</span><span class="tag">for</span><span class="tag">while</span></div>
+          <span class="go">ابدأ الدرس ←</span>
+        </a>
+
+        <a class="card lesson-card" href="functions-project.html">
+          <span class="num" aria-hidden="true">٤</span>
+          <h3>الدوال والقوائم والمشروع</h3>
+          <p class="muted">تجميع الكود في دوال تكررها براحتك، التعامل مع قوائم البيانات، ومشروع «دفتر درجات الفصل» كامل.</p>
+          <div class="tags"><span class="tag">def / return</span><span class="tag">list</span><span class="tag">مشروع</span></div>
+          <span class="go">ابدأ الدرس ←</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">ليه البرمجة</span>
+        <h2>مش هتحفظ أوامر، هتتعلم طريقة تفكير</h2>
+        <p>البرمجة في الصف الثاني الثانوي مش هدفها تخرّج مبرمجين في سنة. هدفها إنك تتعلم تحل مشكلة بخطوات مرتبة، وده هيفيدك في أي مادة وأي شغل بعدين.</p>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="card point">
+          <span class="ico" aria-hidden="true">١</span>
+          <div>
+            <h3>حل المشكلات بخطوات</h3>
+            <p>قبل ما تكتب أي كود بتفكك المشكلة لخطوات صغيرة. نفس الطريقة بتنفع في مسائل الرياضيات وتنظيم أي شغل.</p>
+          </div>
+        </div>
+        <div class="card point">
+          <span class="ico" aria-hidden="true">٢</span>
+          <div>
+            <h3>الكمبيوتر ينفذ بدقة</h3>
+            <p>الكمبيوتر بينفذ اللي بتقوله بالحرف. لو النتيجة غلط، الغلط في الخطوات، وده بيعلّمك الدقة في التفاصيل.</p>
+          </div>
+        </div>
+        <div class="card point">
+          <span class="ico" aria-hidden="true">٣</span>
+          <div>
+            <h3>أساس لمجال واسع</h3>
+            <p>تطبيقات الموبايل، تحليل البيانات، الذكاء الاصطناعي، أمن المعلومات — كلهم بيبدأوا من نفس الأساس ده.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-2" style="align-items:start">
+        <div>
+          <div class="section-head" style="margin-bottom:1.2rem">
+            <span class="kicker">قبل ما تبدأ</span>
+            <h2>هتحتاج حاجتين بس</h2>
+          </div>
+          <ol class="steps">
+            <li>
+              <strong>بايثون متثبت على جهازك</strong>
+              <span>نزّل بايثون من الموقع الرسمي python.org وثبته. في الويندوز علّم على خيار «Add Python to PATH» وقت التثبيت.</span>
+            </li>
+            <li>
+              <strong>محرر أكواد</strong>
+              <span>أبسط حل: افتح Python IDLE اللي بييجي مع التثبيت واعمل ملف جديد. لو عندك VS Code أو PyCharm استخدمه عادي.</span>
+            </li>
+            <li>
+              <strong>طريقة التشغيل</strong>
+              <span>احفظ الملف باسم ينتهي بـ <code class="inline">.py</code>، وبعدين شغّله من المحرر بزرار Run أو من السطر بالأمر <code class="inline">python hello.py</code>.</span>
+            </li>
+          </ol>
+        </div>
+
+        <div class="card">
+          <h3>إزاي تستفيد من الدرس</h3>
+          <ul>
+            <li><b>اقرأ الشرح الأول</b> من غير ما تفتح الكمبيوتر، لحد ما تفهم الفكرة.</li>
+            <li><b>اكتب الكود بإيدك</b> ومتنسخش. الكتابة بتخليك تلاحظ التفاصيل.</li>
+            <li><b>غيّر في المثال</b> وغير القيم وشوف النتيجة اتغيرت إزاي.</li>
+            <li><b>حل التمارين قبل ما تشوف الحل</b>، وبعدين قارن طريقتك بالحل.</li>
+            <li><b>لو ظهر خطأ</b> اقرأ آخر سطر في رسالة الخطأ، هو اللي بيقول المشكلة فين.</li>
+          </ul>
+          <p style="margin-bottom:0"><a href="algorithms.html">يلا نبدأ بالدرس الأول ←</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="cta">
+        <div>
+          <h2>جاهز تكتب أول سطر كود؟</h2>
+          <p>الدرس الأول هيوريك إيه هي الخوارزمية، وإزاي تحوّلها لبرنامج بايثون بيشتغل من أول محاولة.</p>
+        </div>
+        <a class="btn btn-primary" href="algorithms.html">افتح الدرس الأول</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-brand">مدرسة رشيد الثانوية</p>
+        <p>موقع تعليمي لمادة البرمجة للصف الثاني الثانوي. الدروس والأمثلة مكتوبة بلغة بايثون، وكل الأمثلة تقدر تجربها على جهازك.</p>
+      </div>
+      <nav aria-label="روابط الدروس">
+        <ul>
+          <li><a href="index.html">الرئيسية</a></li>
+          <li><a href="algorithms.html">الدرس ١: الخوارزميات</a></li>
+          <li><a href="variables.html">الدرس ٢: المتغيرات</a></li>
+          <li><a href="conditions-loops.html">الدرس ٣: الشروط والحلقات</a></li>
+          <li><a href="functions-project.html">الدرس ٤: الدوال والقوائم</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="footer-note">© <span data-year>2026</span> مدرسة رشيد الثانوية — محتوى تعليمي.</p>
+  </div>
+</footer>
+
+<script src="assets/main.js"></script>
+</body>
+</html>
